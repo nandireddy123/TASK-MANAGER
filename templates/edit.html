@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Edit Task</h1>
+
+<form action="/update-task/{{ task[0] }}" method="post">
+
+    <label>Task Name:</label><br>
+    <input type="text" name="task_name" value="{{ task[1] }}" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description">{{ task[2] }}</textarea><br><br>
+
+    <label>Priority:</label><br>
+    <select name="priority">
+
+        <option value="High"
+        {% if task[3] == 'High' %}
+            selected
+        {% endif %}
+        >
+            High
+        </option>
+
+        <option value="Medium"
+        {% if task[3] == 'Medium' %}
+            selected
+        {% endif %}
+        >
+            Medium
+        </option>
+
+        <option value="Low"
+        {% if task[3] == 'Low' %}
+            selected
+        {% endif %}
+        >
+            Low
+        </option>
+
+    </select><br><br>
+
+    <button type="submit">Update Task</button>
+
+</form>
+
+<br>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>
