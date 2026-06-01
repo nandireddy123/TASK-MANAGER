@@ -23,8 +23,9 @@ def home(request: Request):
     conn.close()
 
     return templates.TemplateResponse(
-        "index.html",
-        {
+        request=request,
+        name="index.html",
+        context={
             "request": request,
             "tasks": tasks
         }
@@ -88,8 +89,9 @@ def edit_task(request: Request, task_id: int):
     conn.close()
 
     return templates.TemplateResponse(
-        "edit.html",
-        {
+        request=request,
+        name="edit.html",
+        context={
             "request": request,
             "task": task
         }
